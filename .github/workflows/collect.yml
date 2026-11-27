@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # toutes les 10 min (GitHub peut retarder de quelques minutes)
   workflow_dispatch: {}       # bouton "Run workflow" pour lancer à la main
+  push:
+    paths: ["collect.py", "build_model.py", ".github/workflows/collect.yml"]
 
 permissions:
   contents: write
