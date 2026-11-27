@@ -18,7 +18,10 @@ from pathlib import Path
 
 from collect import STATIONS, UA
 
-GTFS_URL = "https://eu.ftp.opendatasoft.com/sncf/plandata/export-opendata-sncf-gtfs.zip"
+GTFS_URLS = [
+    "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+    "https://eu.ftp.opendatasoft.com/sncf/plandata/export-opendata-sncf-gtfs.zip",
+]
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "horaires.json"
 JOURS = 14
@@ -105,14 +108,35 @@ def build(z, today=None, jours=JOURS):
     }
 
 
+def coverage(z):
+    dates = [c["date"] for c in rows(z, "calendar_dates.txt") if c["exception_type"] == "1"]
+    return (min(dates), max(dates)) if dates else ("", "")
+
+
 def main():
     if len(sys.argv) > 1:
-        data = Path(sys.argv[1]).read_bytes()
+        candidates = [(sys.argv[1], Path(sys.argv[1]).read_bytes())]
     else:
-        req = urllib.request.Request(GTFS_URL, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=180) as r:
-            data = r.read()
-    model = build(zipfile.ZipFile(io.BytesIO(data)))
+        candidates = []
+        for url in GTFS_URLS:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    candidates.append((url, r.read()))
+            except Exception as e:
+                print(f"AVERTISSEMENT : {url} : {e}", file=sys.stderr)
+    today = date.today().strftime("%Y%m%d")
+    best = None
+    for url, data in candidates:
+        z = zipfile.ZipFile(io.BytesIO(data))
+        lo, hi = coverage(z)
+        print(f"{url} : {len(data)} octets, dates {lo} -> {hi}")
+        if hi >= today and (best is None or hi > best[1]):
+            best = (z, hi)
+    if best is None:
+        print("Aucun GTFS ne couvre les jours à venir : horaires.json inchangé.", file=sys.stderr)
+        return 0
+    model = build(best[0])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")))
     n = sum(len(l) for g in model["jours"].values() for l in g.values())
