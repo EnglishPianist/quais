@@ -1,0 +1,42 @@
+name: Collecte des voies
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # toutes les 10 min (GitHub peut retarder de quelques minutes)
+  workflow_dispatch: {}       # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collecter les départs
+        run: python collect.py
+
+      - name: Recalculer le modèle (une fois par heure)
+        run: python build_model.py --si-plus-vieux 3300
+
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "collecteur-quais"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "Rien de neuf."
+          else
+            git commit -q -m "collecte $(TZ=Europe/Paris date '+%F %H:%M')"
+            git pull -q --rebase && git push -q
+          fi
