@@ -1,0 +1,26 @@
+name: Exploration des flux SNCF
+
+on:
+  push:
+    paths: ["tools/explore.py", ".github/workflows/explore.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/explore.py
+      - run: |
+          git config user.name "collecteur-quais"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add explore
+          git commit -q -m "exploration des flux SNCF" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
