@@ -1,0 +1,4 @@
+SIRI: 12845865 octets, content-type=text/xml; charset=UTF-8
+SIRI ERREUR: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+GTFS: 4741439 octets
+GTFS: 14 arrêts chez nous, 7630 stop_times

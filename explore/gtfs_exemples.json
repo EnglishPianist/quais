@@ -1,0 +1,806 @@
+{
+ "stop_times": [
+  {
+   "trip_id": "OCESN12201F1187_F:OUI:FR:Line::9684FBBE-75D8-461A-B8F4-44181F11CFBC::87391003:87581009:3:814:20260327",
+   "arrival_time": "05:59:00",
+   "departure_time": "05:59:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260618",
+   "arrival_time": "07:30:00",
+   "departure_time": "07:30:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260619",
+   "arrival_time": "07:30:00",
+   "departure_time": "07:30:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260625",
+   "arrival_time": "07:35:00",
+   "departure_time": "07:35:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260626",
+   "arrival_time": "07:35:00",
+   "departure_time": "07:35:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260621",
+   "arrival_time": "09:54:00",
+   "departure_time": "09:54:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260517",
+   "arrival_time": "09:51:00",
+   "departure_time": "09:51:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1127:20260525",
+   "arrival_time": "09:51:00",
+   "departure_time": "09:51:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2307:20260517",
+   "arrival_time": "23:07:00",
+   "departure_time": "23:07:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2305:20260621",
+   "arrival_time": "23:05:00",
+   "departure_time": "23:05:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2315:20260524",
+   "arrival_time": "23:15:00",
+   "departure_time": "23:15:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12207F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:943:20260620",
+   "arrival_time": "08:13:00",
+   "departure_time": "08:13:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260621",
+   "arrival_time": "11:27:00",
+   "departure_time": "11:27:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260525",
+   "arrival_time": "11:27:00",
+   "departure_time": "11:27:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260517",
+   "arrival_time": "11:27:00",
+   "departure_time": "11:27:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260123",
+   "arrival_time": "09:57:00",
+   "departure_time": "09:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260626",
+   "arrival_time": "09:54:00",
+   "departure_time": "09:54:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260513",
+   "arrival_time": "09:54:00",
+   "departure_time": "09:54:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260220",
+   "arrival_time": "10:00:00",
+   "departure_time": "10:00:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12210F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1504:20260626",
+   "arrival_time": "15:04:00",
+   "departure_time": "15:04:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12210F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1513:20260523",
+   "arrival_time": "15:13:00",
+   "departure_time": "15:13:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260122",
+   "arrival_time": "10:54:00",
+   "departure_time": "10:54:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260513",
+   "arrival_time": "10:57:00",
+   "departure_time": "10:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260621",
+   "arrival_time": "10:57:00",
+   "departure_time": "10:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260626",
+   "arrival_time": "10:57:00",
+   "departure_time": "10:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2108:20260626",
+   "arrival_time": "18:42:00",
+   "departure_time": "18:42:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2102:20260123",
+   "arrival_time": "18:37:00",
+   "departure_time": "18:37:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2108:20260306",
+   "arrival_time": "18:42:00",
+   "departure_time": "18:42:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2102:20260220",
+   "arrival_time": "18:40:00",
+   "departure_time": "18:40:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12219F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1425:20260620",
+   "arrival_time": "12:57:00",
+   "departure_time": "12:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260123",
+   "arrival_time": "14:54:00",
+   "departure_time": "14:54:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260513",
+   "arrival_time": "14:53:00",
+   "departure_time": "14:53:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260417",
+   "arrival_time": "14:57:00",
+   "departure_time": "14:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260626",
+   "arrival_time": "14:57:00",
+   "departure_time": "14:57:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12226F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1744:20260626",
+   "arrival_time": "17:44:00",
+   "departure_time": "17:44:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2425:20260626",
+   "arrival_time": "22:15:00",
+   "departure_time": "22:15:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2425:20260619",
+   "arrival_time": "22:11:00",
+   "departure_time": "22:11:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:3:2425:20260507",
+   "arrival_time": "22:15:00",
+   "departure_time": "22:15:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:3:2410:20260522",
+   "arrival_time": "22:15:00",
+   "departure_time": "22:15:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "0",
+   "stop_headsign": "",
+   "pickup_type": "0",
+   "drop_off_type": "1",
+   "shape_dist_traveled": ""
+  },
+  {
+   "trip_id": "OCESN12230F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1809:20260327",
+   "arrival_time": "18:09:00",
+   "departure_time": "18:09:00",
+   "stop_id": "StopPoint:OCETGV INOUI-87391003",
+   "stop_sequence": "1",
+   "stop_headsign": "",
+   "pickup_type": "1",
+   "drop_off_type": "0",
+   "shape_dist_traveled": ""
+  }
+ ],
+ "trips": [
+  {
+   "route_id": "FR:Line::9684FBBE-75D8-461A-B8F4-44181F11CFBC:",
+   "service_id": "000163",
+   "trip_id": "OCESN12201F1187_F:OUI:FR:Line::9684FBBE-75D8-461A-B8F4-44181F11CFBC::87391003:87581009:3:814:20260327",
+   "trip_headsign": "12201",
+   "direction_id": "1",
+   "block_id": "200",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000164",
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260618",
+   "trip_headsign": "12203",
+   "direction_id": "1",
+   "block_id": "201",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000165",
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260619",
+   "trip_headsign": "12203",
+   "direction_id": "1",
+   "block_id": "202",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000166",
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260625",
+   "trip_headsign": "12203",
+   "direction_id": "1",
+   "block_id": "203",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000167",
+   "trip_id": "OCESN12203F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:925:20260626",
+   "trip_headsign": "12203",
+   "direction_id": "1",
+   "block_id": "204",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000168",
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260621",
+   "trip_headsign": "12205",
+   "direction_id": "1",
+   "block_id": "205",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000169",
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260517",
+   "trip_headsign": "12205",
+   "direction_id": "1",
+   "block_id": "206",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000072",
+   "trip_id": "OCESN12205F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1127:20260525",
+   "trip_headsign": "12205",
+   "direction_id": "1",
+   "block_id": "207",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000170",
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2307:20260517",
+   "trip_headsign": "12206",
+   "direction_id": "0",
+   "block_id": "208",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000171",
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2305:20260621",
+   "trip_headsign": "12206",
+   "direction_id": "0",
+   "block_id": "209",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000060",
+   "trip_id": "OCESN12206F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:2315:20260524",
+   "trip_headsign": "12206",
+   "direction_id": "0",
+   "block_id": "210",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000172",
+   "trip_id": "OCESN12207F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:943:20260620",
+   "trip_headsign": "12207",
+   "direction_id": "1",
+   "block_id": "211",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000173",
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260621",
+   "trip_headsign": "12208",
+   "direction_id": "0",
+   "block_id": "212",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000174",
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260525",
+   "trip_headsign": "12208",
+   "direction_id": "0",
+   "block_id": "213",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000170",
+   "trip_id": "OCESN12208F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1127:20260517",
+   "trip_headsign": "12208",
+   "direction_id": "0",
+   "block_id": "214",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000175",
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260123",
+   "trip_headsign": "12209",
+   "direction_id": "1",
+   "block_id": "215",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000176",
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260626",
+   "trip_headsign": "12209",
+   "direction_id": "1",
+   "block_id": "216",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000177",
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260513",
+   "trip_headsign": "12209",
+   "direction_id": "1",
+   "block_id": "217",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000178",
+   "trip_id": "OCESN12209F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1125:20260220",
+   "trip_headsign": "12209",
+   "direction_id": "1",
+   "block_id": "218",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000179",
+   "trip_id": "OCESN12210F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1504:20260626",
+   "trip_headsign": "12210",
+   "direction_id": "0",
+   "block_id": "219",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000104",
+   "trip_id": "OCESN12210F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1513:20260523",
+   "trip_headsign": "12210",
+   "direction_id": "0",
+   "block_id": "220",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000180",
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260122",
+   "trip_headsign": "12215",
+   "direction_id": "1",
+   "block_id": "221",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000177",
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260513",
+   "trip_headsign": "12215",
+   "direction_id": "1",
+   "block_id": "222",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000181",
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260621",
+   "trip_headsign": "12215",
+   "direction_id": "1",
+   "block_id": "223",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000182",
+   "trip_id": "OCESN12215F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1225:20260626",
+   "trip_headsign": "12215",
+   "direction_id": "1",
+   "block_id": "224",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000183",
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2108:20260626",
+   "trip_headsign": "12217",
+   "direction_id": "1",
+   "block_id": "225",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000175",
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2102:20260123",
+   "trip_headsign": "12217",
+   "direction_id": "1",
+   "block_id": "226",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000184",
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2108:20260306",
+   "trip_headsign": "12217",
+   "direction_id": "1",
+   "block_id": "227",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000185",
+   "trip_id": "OCESN12217F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2102:20260220",
+   "trip_headsign": "12217",
+   "direction_id": "1",
+   "block_id": "228",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000186",
+   "trip_id": "OCESN12219F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1425:20260620",
+   "trip_headsign": "12219",
+   "direction_id": "1",
+   "block_id": "229",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000175",
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260123",
+   "trip_headsign": "12223",
+   "direction_id": "1",
+   "block_id": "230",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000187",
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260513",
+   "trip_headsign": "12223",
+   "direction_id": "1",
+   "block_id": "231",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000022",
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260417",
+   "trip_headsign": "12223",
+   "direction_id": "1",
+   "block_id": "232",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000188",
+   "trip_id": "OCESN12223F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:2:1625:20260626",
+   "trip_headsign": "12223",
+   "direction_id": "1",
+   "block_id": "233",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000189",
+   "trip_id": "OCESN12226F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1744:20260626",
+   "trip_headsign": "12226",
+   "direction_id": "0",
+   "block_id": "234",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000167",
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2425:20260626",
+   "trip_headsign": "12229",
+   "direction_id": "1",
+   "block_id": "235",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000190",
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:4:2425:20260619",
+   "trip_headsign": "12229",
+   "direction_id": "1",
+   "block_id": "236",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000191",
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:3:2425:20260507",
+   "trip_headsign": "12229",
+   "direction_id": "1",
+   "block_id": "237",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000192",
+   "trip_id": "OCESN12229F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87391003:87471003:3:2410:20260522",
+   "trip_headsign": "12229",
+   "direction_id": "1",
+   "block_id": "238",
+   "shape_id": ""
+  },
+  {
+   "route_id": "FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD:",
+   "service_id": "000193",
+   "trip_id": "OCESN12230F1187_F:OUI:FR:Line::18B0FAF0-44B1-4D0A-A8AD-2E32B7602EAD::87471003:87391003:2:1809:20260327",
+   "trip_headsign": "12230",
+   "direction_id": "0",
+   "block_id": "239",
+   "shape_id": ""
+  }
+ ]
+}
