@@ -25,10 +25,10 @@ def run():
                 {"n": "1", "a": 34000, "s": "87686006", "de": "87686006"},          # arrivée : ignorée
                 {"n": "9", "d": 34000, "s": "99999999", "de": "1"}]                  # autre gare : ignorée
         # relevé 1 : rien ; relevé 2 : hall ; relevé 3 : voie exacte
-        collect.merge(payload(jour, 32400, [dict(b) for b in base]), store)
-        collect.merge(payload(jour, 33000, [dict(base[0], v="Hall 1"), dict(base[1], v="Hall 2")]), store)
-        collect.merge(payload(jour, 33480, [dict(base[0], v=v6107), dict(base[1], v=v7885)]), store)
-        collect.merge(payload(jour, 33600, [dict(base[0], v=v6107), dict(base[1], v=v7885)]), store)
+        collect.merge(collect.from_trainnomade(json.dumps(payload(jour, 32400, [dict(b) for b in base])))[0][jour][1], 32400, store)
+        collect.merge(collect.from_trainnomade(json.dumps(payload(jour, 33000, [dict(base[0], v="Hall 1"), dict(base[1], v="Hall 2")])))[0][jour][1], 33000, store)
+        collect.merge(collect.from_trainnomade(json.dumps(payload(jour, 33480, [dict(base[0], v=v6107), dict(base[1], v=v7885)])))[0][jour][1], 33480, store)
+        collect.merge(collect.from_trainnomade(json.dumps(payload(jour, 33600, [dict(base[0], v=v6107), dict(base[1], v=v7885)])))[0][jour][1], 33600, store)
         (collect.DAYS / f"{jour}.json").write_text(json.dumps(store))
         collect.NAMES.write_text(json.dumps({"87751008": "Marseille Saint-Charles", "87756056": "Nice"}))
     day = json.loads((collect.DAYS / f"{today}.json").read_text())

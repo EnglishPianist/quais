@@ -38,5 +38,5 @@ jobs:
             echo "Rien de neuf."
           else
             git commit -q -m "collecte $(TZ=Europe/Paris date '+%F %H:%M')"
-            git pull -q --rebase && git push -q
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
