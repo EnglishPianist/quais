@@ -58,7 +58,7 @@
 <div class="search"><input id="q" type="search" inputmode="search" placeholder="N° ou destination"><input id="jour" type="date" style="flex:0 0 auto;width:150px"></div>
 <main id="liste"></main>
 <footer>
-  Vert : voie affichée par la SNCF · Pointillés jaunes : prédiction (probabilité) d'après l'historique.
+  Vert : voie affichée par la SNCF · Pointillés jaunes : prédiction d'après l'historique (voies les plus probables ; à Gare de Lyon, le hall).
   Temps réel SNCF (Train Nomade + flux SIRI Lite), horaires prévus : GTFS SNCF (14 jours, hors Transilien). Toujours vérifier l'affichage en gare.
 </footer>
 <script>
@@ -97,17 +97,24 @@ function predict(p){
 function cell(p, pr){
   const v = p.v;
   if (v && !isHall(v)) return `<div class="voie reelle"><b>${esc(v)}</b><i>affichée</i></div>`;
-  // Hall affiché : on prédit la voie parmi celles de ce hall
+  // Prédiction : les 3 voies les plus probables (une voie seule est rarement sûre)
   if (pr && pr.voies.length){
     let voies = pr.voies;
-    if (isHall(v) && model.gares[p.s].halls){
-      const h = model.gares[p.s].halls;
+    const h = model.gares[p.s].halls || {};
+    if (isHall(v)){
       const f = voies.filter(([x]) => h[x] === v);
-      if (f.length){ const s = f.reduce((a,[,q])=>a+q,0); voies = f.map(([x,q]) => [x,q/s]); }
+      if (f.length){ const t = f.reduce((a,[,q])=>a+q,0); voies = f.map(([x,q]) => [x,q/t]); }
     }
-    const [best,prob] = voies[0];
-    const cls = isHall(v) ? "voie hall" : "voie pred";
-    return `<div class="${cls}"><b>${esc(best)}?</b><i>${isHall(v)?esc(v)+" · ":""}${pct(prob)}</i></div>`;
+    const top = voies.slice(0,3), cum = top.reduce((a,[,q])=>a+q,0);
+    const liste = top.map(([x]) => esc(x)).join("·");
+    const plusieursHalls = new Set(Object.values(h)).size > 1;
+    if (isHall(v)) return `<div class="voie hall"><b>${esc(v.replace(/hall\s*/i,"H"))}</b><i>${liste}</i></div>`;
+    if (plusieursHalls && pr.halls?.length){
+      const [hn, hp] = pr.halls[0];
+      const dansHall = voies.filter(([x]) => h[x] === hn).slice(0,3).map(([x]) => esc(x)).join("·");
+      return `<div class="voie pred"><b>${esc(hn.replace(/hall\s*/i,"H"))}?</b><i>${pct(hp)} · ${dansHall || liste}</i></div>`;
+    }
+    return `<div class="voie pred"><b style="font-size:16px">${liste}</b><i>${pct(cum)} probable</i></div>`;
   }
   if (isHall(v)) return `<div class="voie hall"><b>${esc(v.replace(/hall\s*/i,"H"))}</b><i>hall</i></div>`;
   return `<div class="voie inconnu"><b>—</b><i>pas d'historique</i></div>`;

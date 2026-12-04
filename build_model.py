@@ -27,7 +27,10 @@ NAMES = ROOT / "data" / "noms.json"
 OUT = ROOT / "docs" / "model.json"
 
 DEMI_VIE_JOURS = 30   # une observation de 30 jours pèse moitié moins qu'une d'aujourd'hui
-LISSAGE = 2.0         # poids (en "observations") de la distribution de la destination
+LISSAGE = 5.0         # poids (en "observations") de la distribution de la destination
+# Gare de Lyon : voies à lettres = Hall 1, voies à numéros = Hall 2 (vérifié sur les relevés).
+HALL_RULES = {"87686006": lambda v: "Hall 1" if v.isalpha() else "Hall 2"}
+DELAI_MAX_MIN = 180   # au-delà, la voie était connue d'avance (planifiée), pas « affichée »
 TOP = 5
 
 
@@ -95,12 +98,15 @@ def build(obs, today=None):
             train_info[o["n"]] = (o["d"], o["de"], o.get("pr", ""))
             if o.get("hall"):
                 hall_pairs[v][o["hall"]] += 1
-            if o.get("t_voie") is not None and o["d"] >= o["t_voie"]:
+            if o.get("t_voie") is not None and 0 <= o["d"] - o["t_voie"] <= DELAI_MAX_MIN * 60:
                 delais.append((o["d"] - o["t_voie"]) / 60)
             if len(o.get("hist", [])) > 1:
                 changements += 1
 
         hall_of = {v: c.most_common(1)[0][0] for v, c in hall_pairs.items()}
+        if s in HALL_RULES:
+            rule = HALL_RULES[s]
+            hall_of.update({o["v"]: rule(o["v"]) for o in mine})
         station_p = normalise(station_c)
 
         def with_halls(dist):
