@@ -116,7 +116,9 @@
 "87191007": "Thionville",
 "87191114": "Hagondange",
 "87192039": "Metz",
+"87192237": "Rémilly",
 "87192286": "Morhange",
+"87192302": "Bénestroff",
 "87192666": "Conflans - Jarny",
 "87193003": "Forbach",
 "87193250": "Béning-lès-Saint-Avold",
@@ -140,6 +142,7 @@
 "87214122": "Benfeld",
 "87214247": "Barr",
 "87214577": "Molsheim",
+"87214692": "Schirmeck - La Broque",
 "87214726": "Rothau",
 "87214783": "Saales",
 "87215012": "Sarrebourg",
@@ -326,6 +329,7 @@
 "87484584": "Poule-les-Écharmeaux - Mairie",
 "87485003": "La Rochelle",
 "87485144": "Rochefort",
+"87485250": "Mauzé",
 "87485300": "Niort",
 "87485615": "Fontenay-le-Comte Pôle d'Echange Multi-Usage",
 "87486019": "La Roche-sur-Yon",
@@ -698,5 +702,6 @@
 "88140010": "Bruxelles-Midi / Brussel-Zuid",
 "88720090": "Charleroi-Central",
 "88850010": "Tournai",
+"88857040": "Mouscron",
 "88960080": "Kortrijk"
 }
