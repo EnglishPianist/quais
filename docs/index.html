@@ -87,10 +87,14 @@ function tabs(){
 function predict(p){
   const g = model?.gares?.[p.s];
   if (!g) return null;
+  // Jour de la semaine du départ (0 = lundi), pour les prédictions par jour
+  const j = new Date(($("jour").value || today()) + "T12:00:00");
+  const wd = String((j.getDay() + 6) % 7);
+  const avecJour = e => e.par_jour?.[wd] ? {...e, voies: e.par_jour[wd].voies, halls: e.par_jour[wd].halls.length ? e.par_jour[wd].halls : e.halls} : e;
   const t = g.trains[p.n];
-  if (t) return {src:"train", ...t};
+  if (t) return {src:"train", ...avecJour(t)};
   const d = g.destinations[p.de];
-  if (d) return {src:"dest", nb:0, ...d};
+  if (d) return {src:"dest", nb:0, ...avecJour(d)};
   return null;
 }
 

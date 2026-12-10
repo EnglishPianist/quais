@@ -30,6 +30,10 @@ DEMI_VIE_JOURS = 30   # une observation de 30 jours pèse moitié moins qu'une d
 LISSAGE = 5.0         # poids (en "observations") de la distribution de la destination
 # Gare de Lyon : voies à lettres = Hall 1, voies à numéros = Hall 2 (vérifié sur les relevés).
 HALL_RULES = {"87686006": lambda v: "Hall 1" if v.isalpha() else "Hall 2"}
+# Poids d'une observation selon le jour : même jour de la semaine, même type
+# (semaine / week-end), autre type. Réglés par validation sur les relevés.
+# Gare de Lyon : aucun effet mesuré (voies attribuées au jour le jour) -> poids égaux.
+POIDS_JOUR = {"87391003": (3.0, 1.5, 0.5), "87547000": (3.0, 1.5, 0.5), "87686006": (1.0, 1.0, 1.0)}
 DELAI_MAX_MIN = 180   # au-delà, la voie était connue d'avance (planifiée), pas « affichée »
 TOP = 5
 
@@ -59,6 +63,32 @@ def top(dist, n=TOP):
     return [[k, round(p, 3)] for k, p in sorted(dist.items(), key=lambda kv: -kv[1])[:n]]
 
 
+def type_jour(wd):
+    return wd >= 5  # True = week-end
+
+
+def facteur(wd_obs, wd_cible, poids):
+    if wd_obs == wd_cible:
+        return poids[0]
+    return poids[1] if type_jour(wd_obs) == type_jour(wd_cible) else poids[2]
+
+
+def lisse(c, base):
+    n = sum(c.values())
+    return {v: (c.get(v, 0) + LISSAGE * base.get(v, 0)) / (n + LISSAGE) for v in set(c) | set(base)}
+
+
+def par_jour(items, base_for, poids=(1.0, 1.0, 1.0)):
+    """items : [(jour_semaine, voie, poids)] -> {jour_semaine: distribution lissée}"""
+    out = {}
+    for t in range(7):
+        c = Counter()
+        for wd, v, w in items:
+            c[v] += w * facteur(wd, t, poids)
+        out[t] = lisse(c, base_for(t))
+    return out
+
+
 def build(obs, today=None):
     today = today or date.today()
     names = json.loads(NAMES.read_text()) if NAMES.exists() else {}
@@ -82,6 +112,9 @@ def build(obs, today=None):
         dest_c = defaultdict(Counter)
         station_c = Counter()
         train_hist = defaultdict(list)
+        train_items = defaultdict(list)
+        dest_items = defaultdict(list)
+        station_items = []
         train_info = {}
         hall_pairs = defaultdict(Counter)
         delais = []
@@ -94,6 +127,10 @@ def build(obs, today=None):
             train_c[o["n"]][v] += w
             dest_c[o["de"]][v] += w
             station_c[v] += w
+            wd = o["jour"].weekday()
+            train_items[o["n"]].append((wd, v, w))
+            dest_items[o["de"]].append((wd, v, w))
+            station_items.append((wd, v, w))
             train_hist[o["n"]].append((o["jour"].isoformat(), v))
             train_info[o["n"]] = (o["d"], o["de"], o.get("pr", ""))
             if o.get("hall"):
@@ -108,6 +145,8 @@ def build(obs, today=None):
             rule = HALL_RULES[s]
             hall_of.update({o["v"]: rule(o["v"]) for o in mine})
         station_p = normalise(station_c)
+        station_j = {t: normalise(Counter({v: p for v, p in d.items()}))
+                     for t, d in par_jour(station_items, lambda t: {}, POIDS_JOUR.get(s, (1, 1, 1))).items()}
 
         def with_halls(dist):
             h = Counter()
@@ -123,7 +162,10 @@ def build(obs, today=None):
             p = {v: (c.get(v, 0) + LISSAGE * station_p.get(v, 0)) / (n + LISSAGE)
                  for v in set(c) | set(station_p)}
             dest_full[de] = p
-            dests[de] = {"voies": top(p), "halls": with_halls(p), "poids": round(n, 2)}
+            pj = par_jour(dest_items[de], lambda t: station_j[t], POIDS_JOUR.get(s, (1, 1, 1)))
+            dest_full[(de, "j")] = pj
+            dests[de] = {"voies": top(p), "halls": with_halls(p), "poids": round(n, 2),
+                         "par_jour": {str(t): {"voies": top(d, 3), "halls": with_halls(d)[:1]} for t, d in pj.items()}}
             names_de = names.get(de)
             if names_de:
                 model["noms"][de] = names_de
@@ -136,12 +178,15 @@ def build(obs, today=None):
             p = {v: (c.get(v, 0) + LISSAGE * base.get(v, 0)) / (n + LISSAGE)
                  for v in set(c) | set(base)}
             hist = sorted(train_hist[n_train], reverse=True)
+            dj = dest_full.get((de, "j"))
+            pj = par_jour(train_items[n_train], lambda t: dj[t] if dj else station_j[t], POIDS_JOUR.get(s, (1, 1, 1)))
             trains[n_train] = {
                 "d": d, "de": de, "pr": pr,
                 "nb": len(hist),
                 "voies": top(p),
                 "halls": with_halls(p),
                 "derniers": hist[:8],
+                "par_jour": {str(t): {"voies": top(d, 3), "halls": with_halls(d)[:1]} for t, d in pj.items()},
             }
 
         model["gares"][s] = {
