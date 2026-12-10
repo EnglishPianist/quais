@@ -57,6 +57,12 @@ def seconds(dt):
     return dt.hour * 3600 + dt.minute * 60 + dt.second
 
 
+def seconds_since(day, dt):
+    """Secondes écoulées depuis minuit du jour `day` (peut dépasser 86400 ou être négatif)."""
+    midnight = datetime.combine(day, datetime.min.time(), PARIS)
+    return int((dt - midnight).total_seconds())
+
+
 # ---------------------------------------------------------------- sources
 
 def from_trainnomade(raw):
@@ -65,11 +71,15 @@ def from_trainnomade(raw):
     jour = payload.get("jour", "")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour):
         raise ValueError(f"champ 'jour' inattendu : {jour!r}")
-    passages = [
-        {"s": str(p["s"]), "n": str(p["n"]), "d": int(p["d"]), "de": str(p.get("de", "")),
-         "pr": p.get("pr", ""), "v": str(p.get("v", "")).strip()}
-        for p in payload.get("passages", []) if "d" in p and str(p.get("s")) in STATIONS
-    ]
+    passages = []
+    for p in payload.get("passages", []):
+        if str(p.get("s")) not in STATIONS:
+            continue
+        base = {"s": str(p["s"]), "n": str(p["n"]), "pr": p.get("pr", ""), "v": str(p.get("v", "")).strip()}
+        if "d" in p:
+            passages.append({**base, "d": int(p["d"]), "de": str(p.get("de", ""))})
+        elif "a" in p:  # arrivée : sert à suivre la rame qui repartira
+            passages.append({**base, "a": int(p["a"]), "o": str(p.get("o", ""))})
     now = int(payload.get("maintenant_s", 0))
     return {jour: (now, passages)}, {str(k): v for k, v in (payload.get("noms") or {}).items()}
 
@@ -94,6 +104,7 @@ def from_siri(raw):
             continue
         n = el.findtext(f".//{ns}TrainNumberRef") or ""
         de = el.findtext(f"{ns}DestinationRef") or ""
+        orig = el.findtext(f"{ns}OriginRef") or ""
         dname = el.findtext(f"{ns}DestinationName")
         if de and dname:
             names[de] = dname
@@ -106,14 +117,20 @@ def from_siri(raw):
                 continue
             ref = call.findtext(f"{ns}StopPointRef") or ""
             uic = ref.rsplit(":", 1)[-1]
-            aimed = call.findtext(f"{ns}AimedDepartureTime")
-            if uic not in STATIONS or not aimed or not n:
+            aimed_d = call.findtext(f"{ns}AimedDepartureTime")
+            aimed_a = call.findtext(f"{ns}AimedArrivalTime")
+            if uic not in STATIONS or not n or not (aimed_d or aimed_a):
                 continue
-            dt = datetime.fromisoformat(aimed).astimezone(PARIS)
-            v = (call.findtext(f"{ns}DeparturePlatformName") or "").strip()
-            day = dt.date().isoformat()
-            by_day.setdefault(day, [seconds(now_dt), []])[1].append(
-                {"s": uic, "n": n, "d": seconds(dt), "de": de, "pr": pr, "v": v})
+            if aimed_d:
+                dt = datetime.fromisoformat(aimed_d).astimezone(PARIS)
+                v = (call.findtext(f"{ns}DeparturePlatformName") or "").strip()
+                rec = {"s": uic, "n": n, "d": seconds(dt), "de": de, "pr": pr, "v": v}
+            else:  # terminus chez nous : une arrivée
+                dt = datetime.fromisoformat(aimed_a).astimezone(PARIS)
+                v = (call.findtext(f"{ns}ArrivalPlatformName") or "").strip()
+                rec = {"s": uic, "n": n, "a": seconds(dt), "o": orig, "pr": pr, "v": v}
+            day = dt.date()
+            by_day.setdefault(day.isoformat(), [seconds_since(day, now_dt), []])[1].append(rec)
         el.clear()
     return {k: (v[0], v[1]) for k, v in by_day.items()}, names
 
@@ -123,8 +140,17 @@ def from_siri(raw):
 def merge(passages, now, store, src="tn"):
     """Fusionne des départs dans le dictionnaire du jour. Renvoie le nb de changements."""
     trains = store.setdefault("trains", {})
+    arrivees = store.setdefault("arrivees", {})
     changes = 0
     for p in passages:
+        if "a" in p:
+            key = f"{p['s']}|{p['n']}|{p['a']}"
+            rec = arrivees.setdefault(key, {"s": p["s"], "n": p["n"], "a": p["a"], "o": p.get("o", ""), "pr": p.get("pr", "")})
+            v = p.get("v", "")
+            if v and not is_hall(v) and rec.get("v") != v:
+                rec["v"] = v
+                changes += 1
+            continue
         key = f"{p['s']}|{p['n']}|{p['d']}"
         rec = trains.get(key)
         if rec is None:

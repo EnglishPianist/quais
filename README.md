@@ -33,7 +33,13 @@ délai habituel d'affichage.
 | `docs/index.html` | La page : modèle + tableau temps réel lu directement depuis l'API. |
 | `tests/` | Tests sur données simulées : `python tests/test_pipeline.py` et `python tests/test_sources.py`. |
 
-**Le modèle** : pour chaque numéro de train, la fréquence de chaque voie, avec plus de poids
+**Le modèle** (validation glissante : chaque jour est prédit avec les jours précédents) :
+- jour de la semaine pris en compte à Montparnasse et Austerlitz (aucun effet mesuré à Gare de Lyon) ;
+- sur la page, les voies déjà prises par un autre départ à ± 25 min sont écartées (sauf trains couplés) ;
+- rotations : quand la rame d'un départ arrive d'abord sur une voie connue, cette voie est proposée ;
+- les pourcentages affichés sont recalés sur les taux de réussite réellement mesurés.
+
+Base : pour chaque numéro de train, la fréquence de chaque voie, avec plus de poids
 pour les observations récentes (demi-vie 30 jours, pour suivre les changements de service). Quand
 un train a peu d'historique, la prédiction est lissée vers la distribution des autres trains
 de la même destination. Un numéro jamais vu utilise directement cette distribution. La

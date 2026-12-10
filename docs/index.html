@@ -98,9 +98,46 @@ function predict(p){
   return null;
 }
 
+// Probabilité annoncée -> taux de réussite réellement mesuré (validation sur les jours passés)
+function calib(s, kind, p){
+  const t = model?.calibration?.[s]?.[kind];
+  if (!t || !t.length) return p;
+  for (const [hi, rate] of t) if (p <= hi + 1e-9) return rate;
+  return t[t.length-1][1];
+}
+
+// Ajuste la prédiction avec ce que montre le tableau en ce moment :
+// voies prises par d'autres départs proches, et rame arrivée qui repartira.
+function enrich(p, pr, rows){
+  if (!pr) return pr;
+  const g = model.gares[p.s];
+  const occMin = (model.occupation_min || 25) * 60;
+  const occ = new Set(rows.filter(r => r !== p && r.v && !isHall(r.v) && r.n !== p.n
+      && Math.abs(r.d - p.d) > 180 && Math.abs(r.d - p.d) <= occMin).map(r => r.v));
+  let voies = pr.voies.filter(([x]) => !occ.has(x));
+  if (!voies.length) voies = pr.voies;
+  const tot = voies.reduce((a,[,q]) => a+q, 0) || 1;
+  voies = voies.map(([x,q]) => [x, q/tot]);
+  const out = {...pr, voies, occupees:[...occ].filter(x => pr.voies.some(([y]) => y === x))};
+  // Rotation : la rame de ce train arrive d'abord sur une voie connue
+  const rot = g.rotations?.[p.n];
+  const arr = live[p.s]?.arrivees || [];
+  if (rot){
+    const [na, vus, meme] = rot;
+    const a = arr.find(x => String(x.n) === na && x.v && !isHall(x.v));
+    out.rotation = {n: na, vus, meme, v: a ? a.v : null};
+  }
+  return out;
+}
+
 function cell(p, pr){
   const v = p.v;
   if (v && !isHall(v)) return `<div class="voie reelle"><b>${esc(v)}</b><i>affichée</i></div>`;
+  // La rame de ce train est déjà annoncée sur une voie : c'est la meilleure piste
+  if (pr?.rotation?.v && !isHall(v)){
+    const r = pr.rotation;
+    return `<div class="voie pred"><b>${esc(r.v)}?</b><i>rame · ${pct(r.meme / r.vus)}</i></div>`;
+  }
   // Prédiction : les 3 voies les plus probables (une voie seule est rarement sûre)
   if (pr && pr.voies.length){
     let voies = pr.voies;
@@ -116,9 +153,9 @@ function cell(p, pr){
     if (plusieursHalls && pr.halls?.length){
       const [hn, hp] = pr.halls[0];
       const dansHall = voies.filter(([x]) => h[x] === hn).slice(0,3).map(([x]) => esc(x)).join("·");
-      return `<div class="voie pred"><b>${esc(hn.replace(/hall\s*/i,"H"))}?</b><i>${pct(hp)} · ${dansHall || liste}</i></div>`;
+      return `<div class="voie pred"><b>${esc(hn.replace(/hall\s*/i,"H"))}?</b><i>${pct(calib(p.s,"hall",hp))} · ${dansHall || liste}</i></div>`;
     }
-    return `<div class="voie pred"><b style="font-size:16px">${liste}</b><i>${pct(cum)} probable</i></div>`;
+    return `<div class="voie pred"><b style="font-size:16px">${liste}</b><i>${pct(calib(p.s,"top3",cum))} probable</i></div>`;
   }
   if (isHall(v)) return `<div class="voie hall"><b>${esc(v.replace(/hall\s*/i,"H"))}</b><i>hall</i></div>`;
   return `<div class="voie inconnu"><b>—</b><i>pas d'historique</i></div>`;
@@ -134,7 +171,9 @@ function detail(p, pr){
   const g = model.gares[p.s];
   return `<div class="detail">${src}
     ${pr.halls?.length ? `<div class="meta" style="margin-top:8px">Hall</div>${bars(pr.halls)}` : ""}
-    <div class="meta" style="margin-top:8px">Voie</div>${bars(pr.voies)}
+    ${pr.rotation ? `<div class="meta" style="margin-top:8px">Rame : arrive comme train ${esc(pr.rotation.n)}${pr.rotation.v ? `, annoncé voie <b>${esc(pr.rotation.v)}</b>` : " (voie d’arrivée pas encore connue)"}. Les jours où les deux ont été vus, même voie ${pr.rotation.meme} fois sur ${pr.rotation.vus}.</div>` : ""}
+    <div class="meta" style="margin-top:8px">Voie (répartition du modèle)</div>${bars(pr.voies)}
+    ${pr.occupees?.length ? `<div class="meta">Écartées car prises par un autre départ proche : ${pr.occupees.map(esc).join(", ")}.</div>` : ""}
     ${pr.derniers?.length ? `<div class="meta" style="margin-top:8px">Derniers relevés : ${pr.derniers.map(([j,v])=>esc(j.slice(5).split("-").reverse().join("/"))+" "+esc(v)).join(" · ")}</div>` : ""}
     ${g.delai_affichage_min != null ? `<div class="meta">Dans cette gare, la voie s'affiche en général ${g.delai_affichage_min} min avant le départ.</div>` : ""}
   </div>`;
@@ -168,7 +207,7 @@ function render(){
     return;
   }
   $("liste").innerHTML = rows.map(p => {
-    const pr = predict(p), key = p.s+"|"+p.n+"|"+p.d;
+    const pr = enrich(p, predict(p), rows), key = p.s+"|"+p.n+"|"+p.d;
     const retard = p.rd ? `<small>+${Math.round(p.rd/60)} min</small>` : "";
     return `<div class="row" data-k="${esc(key)}">
       <div class="h">${hm(p.d)}${retard}</div>
@@ -187,7 +226,10 @@ async function loadLive(){
     const r = await fetch(API + Object.keys(GARES).join(",") + ".json", {cache:"no-store"});
     const j = await r.json();
     Object.assign(noms, j.noms || {});
-    for (const u of Object.keys(GARES)) live[u] = {passages: (j.passages||[]).filter(p => String(p.s)===u)};
+    for (const u of Object.keys(GARES)){
+      const mine = (j.passages||[]).filter(p => String(p.s)===u);
+      live[u] = {passages: mine.filter(p => p.d != null), arrivees: mine.filter(p => p.a != null)};
+    }
   }catch(e){ live = {}; }
 }
 

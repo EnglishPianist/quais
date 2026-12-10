@@ -25,7 +25,8 @@ def test_siri():
     now, ps = days["2026-11-27"]
     assert now == 10 * 3600 + 51 * 60 + 13, now
     assert ps == [{"s": "87686006", "n": "6107", "d": 34680, "de": "87751008", "pr": "highSpeedRail", "v": "K"},
-                  {"s": "87391003", "n": "8085", "d": 39360, "de": "87471003", "pr": "highSpeedRail", "v": ""}], ps
+                  {"s": "87391003", "n": "8085", "d": 39360, "de": "87471003", "pr": "highSpeedRail", "v": ""},
+                  {"s": "87686006", "n": "6108", "a": 39360, "o": "", "pr": "", "v": "M"}], ps
     assert names["87751008"] == "Marseille Saint-Charles"
     # fusion avec Train Nomade sur la même clé
     store = {}
@@ -33,6 +34,11 @@ def test_siri():
     collect.merge(ps, now, store, "siri")
     collect.merge([{"s": "87686006", "n": "6107", "d": 34680, "de": "87751008", "pr": "highSpeedRail", "v": "K"}], 39200, store, "tn")
     r = store["trains"]["87686006|6107|34680"]
+    assert len(store["arrivees"]) == 1 and store["arrivees"]["87686006|6108|39360"]["v"] == "M"
+    # un train de la veille vu après minuit : l'heure de relevé dépasse 24 h, pas un affichage précoce
+    late = SIRI.replace(b"2026-11-27T09:51:13.652Z", b"2026-11-28T01:30:00Z")
+    days2, _ = collect.from_siri(late)
+    assert days2["2026-11-27"][0] == 24 * 3600 + 2 * 3600 + 30 * 60, days2["2026-11-27"][0]
     assert r["hall"] == "Hall 1" and r["v"] == "K" and r["vs"] == {"siri": "K", "tn": "K"} and len(r["hist"]) == 1 and r["src"] == ["tn", "siri"], r
 
 def gtfs_zip():
